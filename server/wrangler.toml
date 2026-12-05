@@ -1,0 +1,29 @@
+# Cloudflare Worker: the app and the sync server on one origin.
+#   npx wrangler deploy -c server/wrangler.toml
+# Durable Objects with SQLite storage are available on the Workers Free plan.
+name = "routeplot"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "../public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "GROUPS"
+class_name = "Group"
+
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "Registry"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Group", "Registry"]
+
+[vars]
+# Comma-separated origins allowed to call the sync API from another site (e.g. your Netlify app). "*" allows any.
+ALLOW_ORIGIN = "*"
+MAX_GROUPS = "1000"
+GROUP_BYTES = "8000000"
+CREATES_PER_HOUR = "20"

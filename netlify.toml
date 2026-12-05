@@ -1,0 +1,3 @@
+# Static app only (no sync server). Security headers come from public/_headers.
+[build]
+  publish = "public"

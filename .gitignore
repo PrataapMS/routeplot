@@ -1,0 +1,12 @@
+node_modules/
+data/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+*.ndjson
+*.ndjson.imported
+.DS_Store

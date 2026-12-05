@@ -1,0 +1,24 @@
+{
+  // Type-checks the model, sync and server code through JSDoc (no build step, nothing is emitted).
+  // Files opt in with // @ts-check at the top.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["node"],
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": [
+    "public/js/schema.js",
+    "public/js/store.js",
+    "public/js/sync.js",
+    "public/js/crypto.js",
+    "server/*.js",
+    "server/types.d.ts"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "routeplot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plan trips together: stays and journeys by flight, train, bus or car. Offline-first PWA with end-to-end encrypted group sync.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "e2e": "python3 test/e2e.py",
+    "serve": "node server/server.js --static public --port 8787",
+    "cf:dev": "npx wrangler@4 dev -c server/wrangler.toml",
+    "cf:deploy": "npx wrangler@4 deploy -c server/wrangler.toml"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,13 @@
+# Security headers. Read by Netlify, Cloudflare Pages, Cloudflare Workers static assets and the Node server.
+# connect-src allows any https sync server because the address is set in the app. If you only ever use one,
+# replace "https:" with its origin, e.g. https://sync.example.com
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https:; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/sw.js
+  Cache-Control: no-cache
